@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Fogón Barbacoa — Pit-Smoked Barbacoa &amp; Consomé House</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0f0b09',
+            ember: '#1c1512',
+            pitfire: '#e84828',
+            gold: '#f59e0b',
+            agave: '#2a9d8f',
+            crema: '#fdf6ee'
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0f0b09;
+      color: #fdf6ee;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .font-display { font-family: 'Fraunces', Georgia, serif; }
+    .glass-nav {
+      background: rgba(15, 11, 9, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.16);
+    }
+    .ember-glow {
+      background: radial-gradient(circle at 20% 20%, rgba(232, 72, 40, 0.18), transparent 55%),
+                  radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.14), transparent 50%);
+    }
+    .card-hover {
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.5);
+      box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.7);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-pitfire selection:text-white ember-glow">
+
+  <!-- Sticky Navigation -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-pitfire to-gold flex items-center justify-center font-display font-black text-obsidian text-lg shadow-lg shadow-pitfire/25">EF</span>
+        <div>
+          <span class="font-display font-black text-xl tracking-tight text-crema">El Fogón</span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] uppercase tracking-widest text-gold font-semibold">Barbacoa &amp; Consomé</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-crema/80">
+        <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
+        <a href="#builder" class="hover:text-gold transition-colors">Pit Box Builder</a>
+        <a href="#salsas" class="hover:text-gold transition-colors">Salsa &amp; Consomé</a>
+        <a href="#tracker" class="hover:text-gold transition-colors">Pit Tracker</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="openCartBtn" type="button" class="relative inline-flex items-center gap-2 bg-pitfire hover:bg-orange-600 text-white font-semibold text-sm px-4 py-2 rounded-full transition-all shadow-lg shadow-pitfire/25">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.4 5.2A1 1 0 006.6 20h10.8a1 1 0 001-.8L20 13M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+          <span>Order</span>
+          <span id="cartCountBadge" class="bg-obsidian text-gold text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="./images/hero-barbacoa.jpg" alt="El Fogón 14-Hour Pit-Smoked Beef Barbacoa in Cast-Iron Cazuela" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/35"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ember/90 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-wider mb-5">
+          <span class="w-2 h-2 rounded-full bg-agave animate-pulse"></span>
+          14-Hour Oak Pit Roasted &bull; Maguey Wrapped Daily
+        </div>
+        <h1 class="font-display font-black text-4xl sm:text-6xl leading-[1.06] tracking-tight text-crema mb-5">
+          Slow-Pit <span class="text-gold">Barbacoa</span> &amp; Crispy Quesabarbacoa
+        </h1>
+        <p class="text-base sm:text-lg text-crema/85 leading-relaxed mb-8">
+          Prime beef cheek and brisket wrapped in roasted maguey leaves, slow-smoked overnight over white oak coals, and hand-pulled to order with heirloom corn tortillas and bone-broth consomé.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#menu" class="inline-flex items-center gap-2 bg-gold hover:bg-amber-400 text-obsidian font-bold px-6 py-3.5 rounded-full transition-all shadow-lg shadow-gold/25">
+            Explore Barbacoa Menu
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#builder" class="inline-flex items-center gap-2 bg-ember/90 hover:bg-ember border border-crema/25 text-crema font-semibold px-6 py-3.5 rounded-full transition-all">
+            Build Your Pit Box
+          </a>
+        </div>
+
+        <div class="mt-10 grid grid-cols-3 gap-4 max-w-md pt-6 border-t border-crema/15">
+          <div>
+            <div class="text-2xl font-display font-black text-gold">14 hrs</div>
+            <div class="text-xs text-crema/65">Oak Pit Smoke</div>
+          </div>
+          <div>
+            <div class="text-2xl font-display font-black text-gold">100%</div>
+            <div class="text-xs text-crema/65">Maguey &amp; Masa</div>
+          </div>
+          <div>
+            <div class="text-2xl font-display font-black text-gold">4.9 ★</div>
+            <div class="text-xs text-crema/65">Pitmaster Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-gold font-bold">Del Pozo &amp; Comal</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-crema mt-1">Pit-Smoked Barbacoa Menu</h2>
+      </div>
+
+      <!-- Search & Spice Filter -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="relative">
+          <input id="searchInput" type="text" placeholder="Search barbacoa, consomé, elote..." class="bg-ember border border-crema/15 focus:border-gold focus:outline-none rounded-full pl-10 pr-4 py-2 text-sm text-crema placeholder:text-crema/40 w-64" />
+          <svg class="w-4 h-4 text-crema/45 absolute left-3.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        </div>
+        <select id="spiceFilter" class="bg-ember border border-crema/15 focus:border-gold focus:outline-none rounded-full px-4 py-2 text-sm text-crema">
+          <option value="all">All Spice Levels</option>
+          <option value="Mild">Mild</option>
+          <option value="Medium">Medium</option>
+          <option value="Fuego">Fuego</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-8"></div>
+
+    <!-- Menu Grid -->
+    <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Interactive Pit Box & Custom Taco Builder -->
+  <section id="builder" class="bg-ember/75 border-y border-crema/10 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-gold font-bold">Custom Pit Order</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-crema mt-1">Build Your Barbacoa Box</h2>
+            <p class="text-sm text-crema/70 mt-2">Choose your serving format, slow-smoked cut, house salsa, and sides. Price updates live.</p>
+          </div>
+
+          <div class="space-y-5 bg-obsidian/75 border border-crema/10 rounded-2xl p-6">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gold mb-2.5">1. Choose Format</label>
+              <div id="builderBases" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gold mb-2.5">2. Choose Barbacoa Cut</label>
+              <div id="builderCuts" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gold mb-2.5">3. Choose Salsa</label>
+              <div id="builderSalsas" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gold mb-2.5">4. Pit Extras</label>
+              <div id="builderExtras" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Summary -->
+        <div class="lg:col-span-5 bg-obsidian border border-gold/30 rounded-2xl p-6 sm:p-8 shadow-2xl sticky top-24">
+          <div class="flex items-center justify-between border-b border-crema/10 pb-4 mb-5">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-agave font-bold">Your Pit Selection</span>
+              <h3 id="builderSummaryTitle" class="font-display font-bold text-2xl text-crema mt-0.5">Half-Pound Pack</h3>
+            </div>
+            <div id="builderPrice" class="font-display font-black text-3xl text-gold">$14.50</div>
+          </div>
+
+          <ul id="builderSummaryList" class="space-y-2.5 text-sm text-crema/85 mb-6"></ul>
+
+          <button id="addCustomPlateBtn" type="button" class="w-full bg-pitfire hover:bg-orange-600 text-white font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-pitfire/25 flex items-center justify-center gap-2">
+            <span>Add Custom Box to Order</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- House Salsa & Consomé Bar -->
+  <section id="salsas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs uppercase tracking-widest text-gold font-bold">Molcajete Fresh</span>
+      <h2 class="font-display font-black text-3xl text-crema mt-1">Molcajete Salsa Bar</h2>
+      <p class="text-sm text-crema/70 mt-2">Fire-charred over the same oak coals as our barbacoa. Tap any salsa to add a complimentary 2 oz cup.</p>
+    </div>
+    <div id="salsaBarGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </section>
+
+  <!-- Live Pit Order Tracker -->
+  <section id="tracker" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="bg-ember border border-crema/15 rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-agave font-bold">Live Pit Status</span>
+          <h2 class="font-display font-black text-2xl text-crema mt-0.5">El Fogón Order Tracker</h2>
+        </div>
+        <div id="trackerOrderId" class="text-xs font-mono bg-obsidian px-3 py-1.5 rounded-lg border border-crema/15 text-gold">
+          No active order yet — place an order to track live
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="trackerSteps"></div>
+    </div>
+  </section>
+
+  <!-- Footer with Live Container Health Badge -->
+  <footer class="border-t border-crema/10 bg-obsidian py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-crema/60">
+      <div>El Fogón Barbacoa &bull; 14-Hour Oak-Pit Smoked &bull; Handmade Heirloom Masa</div>
+      <div id="healthStatusBadge" class="inline-flex items-center gap-2 bg-ember border border-crema/10 px-3 py-1.5 rounded-full font-mono text-[11px] text-crema/75">
+        <span class="w-2 h-2 rounded-full bg-gold"></span>
+        Checking container health...
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cartDrawerOverlay" class="fixed inset-0 bg-black/75 z-50 hidden opacity-0 transition-opacity">
+    <aside id="cartDrawer" class="fixed right-0 top-0 h-full w-full max-w-md bg-ember border-l border-crema/15 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-200">
+      <div class="p-5 border-b border-crema/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-xl text-crema">Your Barbacoa Order</h3>
+          <p class="text-xs text-crema/60">Carved fresh from the pit &bull; ~8&ndash;12 min pickup</p>
+        </div>
+        <button id="closeCartBtn" type="button" class="p-2 rounded-lg hover:bg-obsidian text-crema/70 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="p-5 border-t border-crema/10 bg-obsidian/85 space-y-4">
+        <div class="flex gap-2">
+          <input id="promoInput" type="text" placeholder="Promo code (try FOGON10)" class="flex-1 bg-ember border border-crema/15 rounded-lg px-3 py-2 text-sm text-crema placeholder:text-crema/40 focus:outline-none focus:border-gold" />
+          <button id="applyPromoBtn" type="button" class="px-4 py-2 rounded-lg bg-crema/10 hover:bg-crema/20 text-xs font-bold text-gold transition-colors">Apply</button>
+        </div>
+
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-crema/70"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+          <div id="discountRow" class="hidden flex justify-between text-agave font-medium"><span>Promo (FOGON10)</span><span id="cartDiscount">-$0.00</span></div>
+          <div class="flex justify-between text-crema/70"><span>Tax (8.5%)</span><span id="cartTax">$0.00</span></div>
+          <div class="flex justify-between text-base font-bold text-crema pt-2 border-t border-crema/10"><span>Total</span><span id="cartTotal" class="text-gold">$0.00</span></div>
+        </div>
+
+        <input id="customerNameInput" type="text" placeholder="Your name for pickup" class="w-full bg-ember border border-crema/15 rounded-lg px-3 py-2 text-sm text-crema placeholder:text-crema/40 focus:outline-none focus:border-gold" />
+
+        <button id="checkoutBtn" type="button" class="w-full bg-pitfire hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-pitfire/25">
+          Send Order to Pit
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-obsidian border border-gold/40 text-crema px-5 py-3 rounded-full shadow-2xl text-sm font-medium hidden"></div>
+
+  <script>
+    const ITEM_VISUALS = {
+      'pit-barbacoa-1lb': { badge: 'Pit Classic', image: './images/barbacoa-platter.jpg' },
+      'quesabarbacoa-plate': { badge: 'Chef Signature', image: './images/barbacoa-tacos.jpg' },
+      'street-barbacoa-tacos': { badge: 'Fan Favorite', image: './images/hero-barbacoa.jpg' },
+      'family-fiesta-box': { badge: 'Best Value', image: './images/barbacoa-platter.jpg' },
+      'diabla-barbacoa-torta': { badge: 'Extra Hot', image: './images/barbacoa-tacos.jpg' },
+      'smoked-barbacoa-bowl': { badge: 'Hearty Bowl', image: './images/hero-barbacoa.jpg' },
+      'elote-and-consome': { badge: 'Pit Pairing', image: './images/elote-consome.jpg' },
+      'frijoles-charros': { badge: 'Smoky Side', image: './images/elote-consome.jpg' },
+      'horchata-grande': { badge: 'House Made', image: null },
+      'jamaica-agua': { badge: 'Refreshing', image: null }
+    };
+
+    const FALLBACK_MENU = [
+      { id: 'pit-barbacoa-1lb', name: '14-Hour Pit Beef Barbacoa (1 lb)', category: 'By the Pound', spiceLevel: 'Mild', price: 22.50, calories: 1120, description: 'Maguey-wrapped beef cheek and brisket slow-smoked overnight, served with 12 warm heirloom corn tortillas, white onion, cilantro, and lime.' },
+      { id: 'quesabarbacoa-plate', name: 'Crispy Quesabarbacoa & Consomé (3)', category: 'Tacos & Quesabarbacoa', spiceLevel: 'Medium', price: 15.50, calories: 780, description: 'Griddled Oaxaca cheese-crusted tortillas filled with tender shredded barbacoa, pickled red onion, and rich bone-broth dipping consomé.' },
+      { id: 'street-barbacoa-tacos', name: 'El Fogón Street Barbacoa Tacos (3)', category: 'Tacos & Quesabarbacoa', spiceLevel: 'Mild', price: 12.75, calories: 560, description: 'Hand-pressed blue and yellow corn tortillas piled with juicy pit-smoked barbacoa, fresh cilantro, white onion, and charred tomatillo salsa.' },
+      { id: 'family-fiesta-box', name: 'Family Pit Fiesta Box (2 lb)', category: 'Family Boxes', spiceLevel: 'Medium', price: 44.00, calories: 2450, description: 'Two pounds of pit-smoked beef barbacoa, 24 handmade corn tortillas, 1 quart spiced consomé, frijoles charros, and three molcajete salsas.' },
+      { id: 'diabla-barbacoa-torta', name: 'Diabla Habanero Barbacoa Torta', category: 'Tortas & Bowls', spiceLevel: 'Fuego', price: 14.25, calories: 840, description: 'Toasted artisan telera roll layered with shredded barbacoa, black bean spread, avocado, chihuahua cheese, and blistered habanero salsa.' },
+      { id: 'smoked-barbacoa-bowl', name: 'Smoked Brisket Barbacoa Bowl', category: 'Tortas & Bowls', spiceLevel: 'Mild', price: 13.95, calories: 720, description: 'Cilantro-lime rice, slow-simmered frijoles charros, pit barbacoa, charred sweet corn, queso fresco, and avocado crema.' },
+      { id: 'elote-and-consome', name: 'Charred Elote & Bone Consomé', category: 'Sides & Consomé', spiceLevel: 'Mild', price: 6.75, calories: 360, description: 'Fire-roasted sweet corn brushed with ancho crema and cotija cheese alongside a steaming 12 oz cup of spiced barbacoa consomé.' },
+      { id: 'frijoles-charros', name: 'Frijoles Charros & Chicharrón', category: 'Sides & Consomé', spiceLevel: 'Medium', price: 5.95, calories: 410, description: 'Slow-simmered pinto beans cooked with smoked bacon, jalapeño, chorizo, cilantro, and crispy pork cracklings.' },
+      { id: 'horchata-grande', name: 'Cinnamon Horchata (24 oz)', category: 'Aguas Frescas', spiceLevel: 'Mild', price: 4.50, calories: 240, description: 'House-steeped long-grain rice milk infused with Mexican canela cinnamon, toasted almond, and Madagascar vanilla.' },
+      { id: 'jamaica-agua', name: 'Hibiscus Agua de Jamaica (24 oz)', category: 'Aguas Frescas', spiceLevel: 'Mild', price: 4.25, calories: 140, description: 'Sun-brewed tart hibiscus blossoms lightly sweetened with organic cane sugar and fresh-squeezed lime.' }
+    ];
+
+    const CATEGORIES = ['All', 'By the Pound', 'Tacos & Quesabarbacoa', 'Family Boxes', 'Tortas & Bowls', 'Sides & Consomé', 'Aguas Frescas'];
+
+    const BUILDER_OPTIONS = {
+      bases: [
+        { id: 'half-lb', label: 'Half-Pound Box', price: 12.50 },
+        { id: 'full-lb', label: 'Full-Pound Box', price: 21.00 },
+        { id: 'trio', label: '3 Street Tacos', price: 10.50 }
+      ],
+      cuts: [
+        { id: 'mixta', label: 'Cachete & Brisket Mix', price: 2.00 },
+        { id: 'cachete', label: 'Pure Beef Cheek (Cachete)', price: 3.00 },
+        { id: 'costilla', label: 'Smoked Short Rib', price: 4.00 },
+        { id: 'lamb', label: 'Hidalgo Lamb Barbacoa', price: 4.50 },
+        { id: 'mushroom', label: 'Charred Maitake (V)', price: 1.50 }
+      ],
+      salsas: [
+        { id: 'verde', label: 'Charred Tomatillo (Mild)' },
+        { id: 'borracha', label: 'Salsa Borracha Pasilla (Med)' },
+        { id: 'habanero', label: 'Blistered Habanero (Fuego)' }
+      ],
+      extras: [
+        { id: 'consome', label: '16 oz Bone Consomé (+$3.50)', price: 3.50 },
+        { id: 'tortillas', label: 'Extra Dozen Tortillas (+$2.50)', price: 2.50 },
+        { id: 'guac', label: 'Smashed Guacamole (+$2.25)', price: 2.25 },
+        { id: 'frijoles', label: 'Frijoles Charros (+$3.00)', price: 3.00 }
+      ]
+    };
+
+    const SALSAS = [
+      { id: 'salsa-tomatillo', name: 'Charred Tomatillo Verde', heat: 'Mild', heatColor: 'text-agave', desc: 'Oak-blistered tomatillos, serrano, avocado & cilantro.' },
+      { id: 'salsa-borracha', name: 'Salsa Borracha', heat: 'Medium', heatColor: 'text-gold', desc: 'Smoky pasilla chilies steeped in dark beer, garlic & cotija.' },
+      { id: 'salsa-macha', name: 'Crispy Chile de Árbol Macha', heat: 'Hot', heatColor: 'text-orange-400', desc: 'Toasted árbol chilies, sesame seeds & roasted peanuts.' },
+      { id: 'salsa-habanero', name: 'Habanero & Sour Orange', heat: 'Fuego', heatColor: 'text-pitfire', desc: 'Fire-roasted orange habanero, red onion & Seville orange.' }
+    ];
+
+    const state = {
+      menu: [...FALLBACK_MENU],
+      selectedCategory: 'All',
+      spiceFilter: 'all',
+      searchQuery: '',
+      cart: [],
+      promoApplied: false,
+      builder: {
+        base: BUILDER_OPTIONS.bases[0],
+        cut: BUILDER_OPTIONS.cuts[0],
+        salsa: BUILDER_OPTIONS.salsas[1],
+        extras: []
+      },
+      activeOrder: null,
+      trackerStep: -1,
+      trackerTimer: null
+    };
+
+    const fmt = (n) => '$' + n.toFixed(2);
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat;
+        return `<button type="button" data-cat="${cat}" class="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${
+          active ? 'bg-gold text-obsidian shadow-md' : 'bg-ember text-crema/75 border border-crema/10 hover:border-gold/40'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.menu.filter(item => {
+        const catOk = state.selectedCategory === 'All' || item.category === state.selectedCategory;
+        const spiceOk = state.spiceFilter === 'all' || item.spiceLevel === state.spiceFilter;
+        const qOk = !q || item.name.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+        return catOk && spiceOk && qOk;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-14 bg-ember/50 rounded-2xl border border-crema/10">
+          <p class="text-crema/75 font-medium">No pit dishes match your filter. Try clearing your search.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const visual = ITEM_VISUALS[item.id] ?? { badge: 'House Special', image: null };
+        const spicePill = item.spiceLevel === 'Fuego'
+          ? 'bg-pitfire/20 text-pitfire border-pitfire/40'
+          : item.spiceLevel === 'Medium'
+            ? 'bg-gold/20 text-gold border-gold/40'
+            : 'bg-agave/20 text-agave border-agave/40';
+
+        const mediaHtml = visual.image
+          ? `<img src="${visual.image}" alt="${item.name}" class="w-full h-52 object-cover" />`
+          : `<div class="w-full h-52 bg-gradient-to-br from-pitfire/30 via-ember to-gold/25 flex items-center justify-center">
+               <svg class="w-16 h-16 text-gold/80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>
+             </div>`;
+
+        return `<article class="bg-ember border border-crema/10 rounded-2xl overflow-hidden flex flex-col card-hover">
+          <div class="relative">
+            ${mediaHtml}
+            <span class="absolute top-3 left-3 bg-obsidian/85 backdrop-blur-sm text-gold text-[11px] font-bold px-2.5 py-1 rounded-full border border-gold/30">${visual.badge}</span>
+            <span class="absolute top-3 right-3 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${spicePill} bg-obsidian/80">${item.spiceLevel}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-display font-bold text-lg text-crema leading-snug">${item.name}</h3>
+                <span class="font-bold text-gold text-base shrink-0">${fmt(item.price)}</span>
+              </div>
+              <p class="text-xs text-crema/65 mt-2 leading-relaxed">${item.description}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-crema/10">
+              <span class="text-[11px] text-crema/45">${item.calories} cal</span>
+              <button type="button" data-add-id="${item.id}" class="bg-crema/10 hover:bg-pitfire text-crema hover:text-white text-xs font-bold px-4 py-2 rounded-full transition-colors">
+                + Add to Order
+              </button>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function renderBuilder() {
+      const b = state.builder;
+      document.getElementById('builderBases').innerHTML = BUILDER_OPTIONS.bases.map(x => `
+        <button type="button" data-b-base="${x.id}" class="p-2.5 rounded-xl border text-left text-xs font-semibold transition-all ${
+          b.base.id === x.id ? 'bg-gold/15 border-gold text-gold' : 'bg-ember border-crema/10 text-crema/80 hover:border-crema/30'
+        }">
+          <div>${x.label}</div>
+          <div class="text-[11px] opacity-75">${fmt(x.price)}</div>
+        </button>`).join('');
+
+      document.getElementById('builderCuts').innerHTML = BUILDER_OPTIONS.cuts.map(x => `
+        <button type="button" data-b-cut="${x.id}" class="p-2.5 rounded-xl border text-left text-xs font-semibold transition-all ${
+          b.cut.id === x.id ? 'bg-gold/15 border-gold text-gold' : 'bg-ember border-crema/10 text-crema/80 hover:border-crema/30'
+        }">
+          <div>${x.label}</div>
+          <div class="text-[11px] opacity-75">+${fmt(x.price)}</div>
+        </button>`).join('');
+
+      document.getElementById('builderSalsas').innerHTML = BUILDER_OPTIONS.salsas.map(x => `
+        <button type="button" data-b-salsa="${x.id}" class="p-2.5 rounded-xl border text-left text-xs font-semibold transition-all ${
+          b.salsa.id === x.id ? 'bg-pitfire/20 border-pitfire text-crema' : 'bg-ember border-crema/10 text-crema/80 hover:border-crema/30'
+        }">${x.label}</button>`).join('');
+
+      document.getElementById('builderExtras').innerHTML = BUILDER_OPTIONS.extras.map(x => {
+        const selected = b.extras.some(e => e.id === x.id);
+        return `<button type="button" data-b-extra="${x.id}" class="px-3 py-1.5 rounded-full border text-xs font-medium transition-all ${
+          selected ? 'bg-agave/20 border-agave text-agave font-semibold' : 'bg-ember border-crema/10 text-crema/75 hover:border-crema/30'
+        }">${x.label}</button>`;
+      }).join('');
+
+      const total = b.base.price + b.cut.price + b.extras.reduce((s, e) => s + e.price, 0);
+      document.getElementById('builderSummaryTitle').textContent = `${b.base.label} — ${b.cut.label}`;
+      document.getElementById('builderPrice').textContent = fmt(total);
+
+      document.getElementById('builderSummaryList').innerHTML = [
+        `<li><span class="text-crema/55">Format:</span> ${b.base.label}</li>`,
+        `<li><span class="text-crema/55">Barbacoa Cut:</span> ${b.cut.label}</li>`,
+        `<li><span class="text-crema/55">Salsa:</span> ${b.salsa.label}</li>`,
+        `<li><span class="text-crema/55">Pit Extras:</span> ${b.extras.length ? b.extras.map(e => e.label.split(' (')[0]).join(', ') : 'None'}</li>`
+      ].join('');
+    }
+
+    function renderSalsaBar() {
+      document.getElementById('salsaBarGrid').innerHTML = SALSAS.map(s => `
+        <div class="bg-ember border border-crema/10 rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-base text-crema">${s.name}</h3>
+              <span class="text-[11px] font-bold uppercase ${s.heatColor}">${s.heat}</span>
+            </div>
+            <p class="text-xs text-crema/65 mt-1.5">${s.desc}</p>
+          </div>
+          <button type="button" data-salsa-add="${s.id}" class="text-xs font-semibold text-gold hover:text-amber-300 text-left">+ Add Free 2 oz Cup</button>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(item) {
+      const existing = state.cart.find(c => c.id === item.id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ ...item, qty: 1 });
+      renderCart();
+      showToast(`Added ${item.name} to your order`);
+    }
+
+    function renderCart() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartCountBadge').textContent = count;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-crema/50 text-sm">Your pit bag is empty.<br/>Add barbacoa by the pound, tacos, or build a custom box!</div>`;
+      } else {
+        container.innerHTML = state.cart.map(item => `
+          <div class="bg-obsidian/70 border border-crema/10 rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm text-crema truncate">${item.name}</div>
+              <div class="text-xs text-gold">${fmt(item.price)} each</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-cart-dec="${item.id}" class="w-7 h-7 rounded-lg bg-ember border border-crema/15 text-crema hover:border-gold">-</button>
+              <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+              <button type="button" data-cart-inc="${item.id}" class="w-7 h-7 rounded-lg bg-ember border border-crema/15 text-crema hover:border-gold">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const discount = state.promoApplied ? subtotal * 0.10 : 0;
+      const taxedBase = Math.max(0, subtotal - discount);
+      const tax = taxedBase * 0.085;
+      const total = taxedBase + tax;
+
+      document.getElementById('cartSubtotal').textContent = fmt(subtotal);
+      document.getElementById('cartDiscount').textContent = '-' + fmt(discount);
+      document.getElementById('discountRow').classList.toggle('hidden', !state.promoApplied || subtotal === 0);
+      document.getElementById('cartTax').textContent = fmt(tax);
+      document.getElementById('cartTotal').textContent = fmt(total);
+      document.getElementById('checkoutBtn').disabled = state.cart.length === 0;
+    }
+
+    function renderTracker() {
+      const steps = [
+        { title: '1. Order Received', sub: 'Sent to pitmaster ticket rail' },
+        { title: '2. Carving from Pit', sub: 'Unwrapping maguey-smoked beef' },
+        { title: '3. Tortillas & Consomé', sub: 'Warm masa, onion & salsas' },
+        { title: '4. Ready for Pickup!', sub: 'Hot at El Fogón counter' }
+      ];
+      document.getElementById('trackerSteps').innerHTML = steps.map((st, idx) => {
+        const done = state.trackerStep >= idx;
+        const active = state.trackerStep === idx;
+        return `<div class="p-4 rounded-xl border transition-all ${
+          done ? 'bg-agave/15 border-agave text-crema' : 'bg-obsidian/60 border-crema/10 text-crema/45'
+        } ${active ? 'ring-2 ring-gold/60' : ''}">
+          <div class="text-xs font-bold ${done ? 'text-agave' : ''}">${st.title}</div>
+          <div class="text-[11px] mt-1 opacity-80">${st.sub}</div>
+        </div>`;
+      }).join('');
+    }
+
+    async function placeOrder() {
+      if (state.cart.length === 0) return;
+      const customerName = document.getElementById('customerNameInput').value.trim() || 'Amigo';
+      const payload = {
+        customerName,
+        items: state.cart.map(i => ({ id: i.id, name: i.name, quantity: i.qty, unitPrice: i.price })),
+        promoCode: state.promoApplied ? 'FOGON10' : null
+      };
+
+      let orderId = 'EF-' + Math.floor(1000 + Math.random() * 9000);
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.orderId) orderId = data.orderId;
+        }
+      } catch (_) {}
+
+      state.activeOrder = { orderId, customerName };
+      state.cart = [];
+      state.promoApplied = false;
+      renderCart();
+      toggleDrawer(false);
+
+      document.getElementById('trackerOrderId').textContent = `Order ${orderId} • For ${customerName}`;
+      state.trackerStep = 0;
+      renderTracker();
+      clearInterval(state.trackerTimer);
+      state.trackerTimer = setInterval(() => {
+        if (state.trackerStep < 3) {
+          state.trackerStep += 1;
+          renderTracker();
+        } else {
+          clearInterval(state.trackerTimer);
+        }
+      }, 2200);
+
+      showToast(`Order ${orderId} sent to the pit!`);
+      document.getElementById('tracker').scrollIntoView({ behavior: 'smooth' });
+      refreshHealth();
+    }
+
+    function toggleDrawer(open) {
+      const overlay = document.getElementById('cartDrawerOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          overlay.classList.remove('opacity-0');
+          drawer.classList.remove('translate-x-full');
+        });
+      } else {
+        overlay.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 200);
+      }
+    }
+
+    async function loadMenuFromApi() {
+      try {
+        const res = await fetch('/api/menu');
+        if (res.ok) {
+          const items = await res.json();
+          if (Array.isArray(items) && items.length > 0) {
+            state.menu = items;
+            renderMenu();
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function refreshHealth() {
+      const badge = document.getElementById('healthStatusBadge');
+      try {
+        const res = await fetch('/api/health');
+        if (!res.ok) throw new Error('unhealthy');
+        const data = await res.json();
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-agave animate-pulse"></span> API ${data.status} &bull; ${data.nodeVersion} &bull; Orders: ${data.activeOrders}`;
+      } catch (_) {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-gold"></span> Static Preview Mode`;
+      }
+    }
+
+    document.getElementById('categoryTabs').addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      state.selectedCategory = btn.dataset.cat;
+      renderCategoryTabs();
+      renderMenu();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    document.getElementById('spiceFilter').addEventListener('change', e => {
+      state.spiceFilter = e.target.value;
+      renderMenu();
+    });
+
+    document.getElementById('menuGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-add-id]');
+      if (!btn) return;
+      const item = state.menu.find(m => m.id === btn.dataset.addId);
+      if (item) addToCart(item);
+    });
+
+    document.getElementById('builder').addEventListener('click', e => {
+      const baseBtn = e.target.closest('[data-b-base]');
+      if (baseBtn) {
+        state.builder.base = BUILDER_OPTIONS.bases.find(x => x.id === baseBtn.dataset.bBase);
+        renderBuilder();
+        return;
+      }
+      const cutBtn = e.target.closest('[data-b-cut]');
+      if (cutBtn) {
+        state.builder.cut = BUILDER_OPTIONS.cuts.find(x => x.id === cutBtn.dataset.bCut);
+        renderBuilder();
+        return;
+      }
+      const salsaBtn = e.target.closest('[data-b-salsa]');
+      if (salsaBtn) {
+        state.builder.salsa = BUILDER_OPTIONS.salsas.find(x => x.id === salsaBtn.dataset.bSalsa);
+        renderBuilder();
+        return;
+      }
+      const extraBtn = e.target.closest('[data-b-extra]');
+      if (extraBtn) {
+        const extra = BUILDER_OPTIONS.extras.find(x => x.id === extraBtn.dataset.bExtra);
+        const idx = state.builder.extras.findIndex(x => x.id === extra.id);
+        if (idx >= 0) state.builder.extras.splice(idx, 1);
+        else state.builder.extras.push(extra);
+        renderBuilder();
+      }
+    });
+
+    document.getElementById('addCustomPlateBtn').addEventListener('click', () => {
+      const b = state.builder;
+      const price = b.base.price + b.cut.price + b.extras.reduce((s, e) => s + e.price, 0);
+      addToCart({
+        id: `custom-${b.base.id}-${b.cut.id}-${b.salsa.id}-${b.extras.map(e => e.id).join('_')}`,
+        name: `Custom ${b.base.label} (${b.cut.label}, ${b.salsa.label.split(' ')[0]})`,
+        price
+      });
+    });
+
+    document.getElementById('salsaBarGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-salsa-add]');
+      if (!btn) return;
+      const salsa = SALSAS.find(s => s.id === btn.dataset.salsaAdd);
+      if (salsa) addToCart({ id: salsa.id, name: `${salsa.name} (2 oz Cup)`, price: 0.00 });
+    });
+
+    document.getElementById('cartItemsContainer').addEventListener('click', e => {
+      const inc = e.target.closest('[data-cart-inc]');
+      const dec = e.target.closest('[data-cart-dec]');
+      if (inc) {
+        const item = state.cart.find(c => c.id === inc.dataset.cartInc);
+        if (item) item.qty += 1;
+        renderCart();
+      } else if (dec) {
+        const idx = state.cart.findIndex(c => c.id === dec.dataset.cartDec);
+        if (idx >= 0) {
+          state.cart[idx].qty -= 1;
+          if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+          renderCart();
+        }
+      }
+    });
+
+    document.getElementById('applyPromoBtn').addEventListener('click', () => {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      if (code === 'FOGON10') {
+        state.promoApplied = true;
+        renderCart();
+        showToast('FOGON10 applied — 10% off!');
+      } else {
+        showToast('Invalid promo code. Try FOGON10');
+      }
+    });
+
+    document.getElementById('openCartBtn').addEventListener('click', () => toggleDrawer(true));
+    document.getElementById('closeCartBtn').addEventListener('click', () => toggleDrawer(false));
+    document.getElementById('cartDrawerOverlay').addEventListener('click', e => {
+      if (e.target.id === 'cartDrawerOverlay') toggleDrawer(false);
+    });
+    document.getElementById('checkoutBtn').addEventListener('click', placeOrder);
+
+    renderCategoryTabs();
+    renderMenu();
+    renderBuilder();
+    renderSalsaBar();
+    renderCart();
+    renderTracker();
+    loadMenuFromApi();
+    refreshHealth();
+  </script>
+</body>
+</html>

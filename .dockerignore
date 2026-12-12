@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+.DS_Store
+node_modules
+coverage
+*.md
+Dockerfile
+compose.yaml
+.dockerignore
+.env
+.env.*
