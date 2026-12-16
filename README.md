@@ -1,13 +1,12 @@
 # El Fogón Barbacoa — Docker End-to-End DevOps Project
 
-An interactive **pit-smoked barbacoa storefront & REST API** built with **Node.js 24**, packaged with a hardened **multi-stage `Dockerfile`**, orchestrated via **Docker Compose**, automated with **GitHub Actions CI/CD**, and published to **Docker Hub** (`tjodingo/el-fogon-barbacoa`).
+An interactive **pit-smoked barbacoa storefront & REST API** built with **Node.js 24**, packaged with a hardened **multi-stage `Dockerfile`**, orchestrated via **Docker Compose**, and published to **Docker Hub** (`tjodingo/el-fogon-barbacoa`).
 
 ```mermaid
 flowchart LR
     Code["GitHub Repo<br/>Node.js 24 + Storefront"] --> Test["Unit & API Tests<br/>node --test"]
     Test --> Build["Multi-Stage Docker Build<br/>node:24-alpine (non-root)"]
-    Build --> Scan["Trivy Image Scan<br/>HIGH & CRITICAL CVEs"]
-    Scan --> Hub["Docker Hub<br/>tjodingo/el-fogon-barbacoa"]
+    Build --> Hub["Docker Hub<br/>tjodingo/el-fogon-barbacoa"]
 ```
 
 ---
@@ -23,7 +22,6 @@ flowchart LR
 | `tests/server.test.js` | Integration tests for `/api/health`, `/api/menu`, and `/api/orders` |
 | `Dockerfile` | Multi-stage Alpine build (`test` stage + hardened non-root `production` stage + `HEALTHCHECK`) |
 | `compose.yaml` | Local/production Compose config (`read_only`, `cap_drop: [ALL]`, `no-new-privileges`) |
-| `.github/workflows/docker-cicd.yml` | End-to-end CI/CD: test → build → Trivy scan → multi-arch push to Docker Hub |
 
 ---
 
@@ -64,17 +62,6 @@ docker login
 docker push tjodingo/el-fogon-barbacoa:1.0.0
 docker push tjodingo/el-fogon-barbacoa:latest
 ```
-
----
-
-## 3. GitHub Actions CI/CD Secrets
-
-To enable automated multi-arch pushes (`linux/amd64`, `linux/arm64`) in `.github/workflows/docker-cicd.yml`, add these repository secrets under **Settings → Secrets and variables → Actions**:
-
-| Secret | Description |
-|--------|-------------|
-| `DOCKERHUB_USERNAME` | Docker Hub username (`tjodingo`) |
-| `DOCKERHUB_TOKEN` | Docker Hub Access Token (Read & Write) |
 
 ---
 
