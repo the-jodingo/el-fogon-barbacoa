@@ -2,13 +2,6 @@
 
 An interactive **pit-smoked barbacoa storefront & REST API** built with **Node.js 24**, packaged with a hardened **multi-stage `Dockerfile`**, orchestrated via **Docker Compose**, and published to **Docker Hub** (`tjodingo/el-fogon-barbacoa`).
 
-```mermaid
-flowchart LR
-    Code["GitHub Repo<br/>Node.js 24 + Storefront"] --> Test["Unit & API Tests<br/>node --test"]
-    Test --> Build["Multi-Stage Docker Build<br/>node:24-alpine (non-root)"]
-    Build --> Hub["Docker Hub<br/>tjodingo/el-fogon-barbacoa"]
-```
-
 ![Animated architecture diagram: El Fogón Barbacoa: Docker End to End](docs/images/architecture.svg)
 
 ---
