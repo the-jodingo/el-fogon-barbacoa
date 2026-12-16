@@ -9,6 +9,8 @@ flowchart LR
     Build --> Hub["Docker Hub<br/>tjodingo/el-fogon-barbacoa"]
 ```
 
+![Animated architecture diagram: El Fogón Barbacoa: Docker End to End](docs/images/architecture.svg)
+
 ---
 
 ## Project Structure
