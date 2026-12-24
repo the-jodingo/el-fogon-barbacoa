@@ -117,3 +117,12 @@ test('POST /api/orders rejects items that are not for sale', async () => {
     }
   });
 });
+
+test('bad URLs get a client error, not a 500', async () => {
+  await withServer(async (baseUrl) => {
+    assert.equal((await fetch(`${baseUrl}/api/orders/%E0%A4%A`)).status, 400);
+    assert.equal((await fetch(`${baseUrl}/index.html/nope`)).status, 404);
+    assert.equal((await fetch(`${baseUrl}/a%00b`)).status, 404);
+    assert.equal((await fetch(`${baseUrl}/..%2f..%2fpackage.json`)).status, 403);
+  });
+});

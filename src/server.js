@@ -68,7 +68,7 @@ async function serveStatic(pathname, res) {
     });
     res.end(content);
   } catch (err) {
-    if (err.code === 'ENOENT' || err.code === 'EISDIR') {
+    if (['ENOENT', 'EISDIR', 'ENOTDIR', 'ERR_INVALID_ARG_VALUE'].includes(err.code)) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not Found');
       return;
@@ -82,8 +82,14 @@ export function createAppServer() {
 
   return http.createServer(async (req, res) => {
     try {
-      const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
-      const { pathname, searchParams } = url;
+      let pathname;
+      let searchParams;
+      try {
+        ({ pathname, searchParams } = new URL(req.url ?? '/', 'http://localhost'));
+        pathname = decodeURIComponent(pathname);
+      } catch {
+        return sendJson(res, 400, { error: 'Malformed URL.' });
+      }
 
       if (req.method === 'GET' && pathname === '/api/health') {
         return sendJson(res, 200, {
@@ -120,7 +126,7 @@ export function createAppServer() {
       }
 
       if (req.method === 'GET' && pathname.startsWith('/api/orders/')) {
-        const orderId = decodeURIComponent(pathname.slice('/api/orders/'.length));
+        const orderId = pathname.slice('/api/orders/'.length);
         const order = store.getOrder(orderId);
         if (!order) {
           return sendJson(res, 404, { error: 'Order not found.' });
