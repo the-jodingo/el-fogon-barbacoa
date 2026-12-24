@@ -583,18 +583,19 @@
         promoCode: state.promoApplied ? 'FOGON10' : null
       };
 
-      let orderId = 'EF-' + Math.floor(1000 + Math.random() * 9000);
+      let orderId;
       try {
         const res = await fetch('/api/orders', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.orderId) orderId = data.orderId;
-        }
-      } catch (_) {}
+        if (!res.ok) throw new Error('order refused');
+        ({ orderId } = await res.json());
+      } catch (_) {
+        showToast('Sorry, we could not place that order. Please try again.');
+        return;
+      }
 
       state.activeOrder = { orderId, customerName };
       state.cart = [];
