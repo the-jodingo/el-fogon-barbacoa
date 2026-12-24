@@ -95,6 +95,29 @@ export const MENU = Object.freeze([
   }
 ]);
 
+const FREE_SALSA_CUPS = new Set(['salsa-tomatillo', 'salsa-borracha', 'salsa-macha', 'salsa-habanero']);
+
+// Custom boxes. Keep these in step with BUILDER_OPTIONS in public/index.html.
+const BASES = { 'half-lb': 12.50, 'full-lb': 21.00, trio: 10.50 };
+const CUTS = { mixta: 2.00, cachete: 3.00, costilla: 4.00, lamb: 4.50, mushroom: 1.50 };
+const EXTRAS = { consome: 3.50, tortillas: 2.50, guac: 2.25, frijoles: 3.00 };
+const anyOf = (prices) => Object.keys(prices).join('|');
+// The page builds these ids as custom-base-cut-salsa-extra_extra; the extras can be empty.
+const CUSTOM_BOX = new RegExp(
+  `^custom-(${anyOf(BASES)})-(${anyOf(CUTS)})-(?:verde|borracha|habanero)-((?:${anyOf(EXTRAS)})(?:_(?:${anyOf(EXTRAS)}))*)?$`
+);
+
+/** Unit price of an item, or null when the shop does not sell it. */
+export function priceOf(id) {
+  if (FREE_SALSA_CUPS.has(id)) return 0;
+  const custom = CUSTOM_BOX.exec(id);
+  if (custom) {
+    const [, base, cut, extras = ''] = custom;
+    return extras.split('_').filter(Boolean).reduce((sum, e) => sum + EXTRAS[e], BASES[base] + CUTS[cut]);
+  }
+  return MENU.find((item) => item.id === id)?.price ?? null;
+}
+
 export function roundCurrency(amount) {
   return Math.round((amount + Number.EPSILON) * 100) / 100;
 }
@@ -126,12 +149,13 @@ export function createStore() {
 
     let subtotal = 0;
     for (const item of payload.items) {
-      const unitPrice = Number(item?.unitPrice);
+      // Prices come from here. A price sent by the browser could be anything.
+      const unitPrice = priceOf(item?.id);
       const quantity = Number.isFinite(Number(item?.quantity))
         ? Math.max(1, Math.floor(Number(item.quantity)))
         : 1;
-      if (!Number.isFinite(unitPrice) || unitPrice < 0) {
-        return { error: 'Each item must have a valid non-negative unitPrice.' };
+      if (unitPrice === null) {
+        return { error: 'Each item must be on the menu.' };
       }
       subtotal += unitPrice * quantity;
     }

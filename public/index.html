@@ -579,7 +579,7 @@
       const customerName = document.getElementById('customerNameInput').value.trim() || 'Amigo';
       const payload = {
         customerName,
-        items: state.cart.map(i => ({ id: i.id, name: i.name, quantity: i.qty, unitPrice: i.price })),
+        items: state.cart.map(i => ({ id: i.id, quantity: i.qty })),
         promoCode: state.promoApplied ? 'FOGON10' : null
       };
 

@@ -48,7 +48,7 @@ test('POST /api/orders calculates FOGON10 promo and 8.5% tax', async () => {
         customerName: 'Mateo',
         promoCode: 'FOGON10',
         items: [
-          { id: 'pit-barbacoa-1lb', name: '14-Hour Pit Beef Barbacoa (1 lb)', quantity: 2, unitPrice: 22.50 }
+          { id: 'pit-barbacoa-1lb', quantity: 2 }
         ]
       })
     });
@@ -79,5 +79,41 @@ test('POST /api/orders rejects empty orders and missing lookup returns 404', asy
 
     const notFound = await fetch(`${baseUrl}/api/orders/EF-99999`);
     assert.equal(notFound.status, 404);
+  });
+});
+
+const postOrder = (baseUrl, items) =>
+  fetch(`${baseUrl}/api/orders`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items })
+  });
+
+test('POST /api/orders ignores a price sent by the client', async () => {
+  await withServer(async (baseUrl) => {
+    const res = await postOrder(baseUrl, [{ id: 'pit-barbacoa-1lb', quantity: 1, unitPrice: 0.01 }]);
+    assert.equal(res.status, 201);
+    assert.equal((await res.json()).subtotal, 22.5);
+  });
+});
+
+test('POST /api/orders prices custom boxes and free salsa cups', async () => {
+  await withServer(async (baseUrl) => {
+    const res = await postOrder(baseUrl, [
+      { id: 'custom-half-lb-lamb-verde-consome_guac', quantity: 1 },
+      { id: 'custom-trio-mushroom-borracha-', quantity: 1 },
+      { id: 'salsa-macha', quantity: 3 }
+    ]);
+    assert.equal(res.status, 201);
+    // (12.50 + 4.50 + 3.50 + 2.25) + (10.50 + 1.50)
+    assert.equal((await res.json()).subtotal, 34.75);
+  });
+});
+
+test('POST /api/orders rejects items that are not for sale', async () => {
+  await withServer(async (baseUrl) => {
+    for (const id of ['free-lunch', 'custom-half-lb-lamb-verde-truffle', 'constructor', undefined]) {
+      assert.equal((await postOrder(baseUrl, [{ id, quantity: 1 }])).status, 400);
+    }
   });
 });
